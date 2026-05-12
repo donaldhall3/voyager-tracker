@@ -1,0 +1,45 @@
+name: Build & Release MSI
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # needed to create/upload release assets
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install WiX Toolset 3
+        run: choco install wixtoolset --version 3.14.1 -y --no-progress
+        shell: pwsh
+
+      - name: Add WiX to PATH
+        run: echo "C:\Program Files (x86)\WiX Toolset v3.14\bin" >> $env:GITHUB_PATH
+        shell: pwsh
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build MSI
+        run: npm run make -- --targets @electron-forge/maker-wix
+        env:
+          NODE_ENV: production
+
+      - name: Upload MSI to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/make/**/*.msi
+          generate_release_notes: true

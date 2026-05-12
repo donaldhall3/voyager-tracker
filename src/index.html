@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager Tracker</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <aside id="panel">
+      <header id="panel-header">
+        <h1>Voyager Tracker</h1>
+        <p class="subtitle">JPL Horizons · Live Data</p>
+      </header>
+
+      <nav id="tabs" role="tablist" aria-label="Select spacecraft">
+        <button class="tab active" role="tab" aria-selected="true"
+                data-craft="voyager1" data-id="-31">Voyager 1</button>
+        <button class="tab" role="tab" aria-selected="false"
+                data-craft="voyager2" data-id="-32">Voyager 2</button>
+      </nav>
+
+      <section id="metrics" aria-live="polite" aria-label="Telemetry">
+        <div class="metric-card">
+          <span class="metric-label">Distance from Sun</span>
+          <span class="metric-value" id="val-dist-au">—</span>
+          <span class="metric-unit">AU</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">&nbsp;</span>
+          <span class="metric-value" id="val-dist-bkm">—</span>
+          <span class="metric-unit">billion km</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Speed</span>
+          <span class="metric-value" id="val-speed-kms">—</span>
+          <span class="metric-unit">km/s</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">&nbsp;</span>
+          <span class="metric-value" id="val-speed-mph">—</span>
+          <span class="metric-unit">mph</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Signal travel time (one-way)</span>
+          <span class="metric-value" id="val-light-hr">—</span>
+          <span class="metric-unit">hours from Sun</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Mission elapsed time</span>
+          <span class="metric-value" id="val-elapsed">—</span>
+          <span class="metric-unit"></span>
+        </div>
+      </section>
+
+      <section id="legend" aria-label="Map legend">
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#44aaff"></span>
+          <span>Voyager 1</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#ff8844"></span>
+          <span>Voyager 2</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#ffdd22;width:12px;height:12px"></span>
+          <span>Sun (center)</span>
+        </div>
+        <p class="legend-note">Scale is logarithmic. Drag to orbit · Scroll to zoom.</p>
+      </section>
+
+      <footer id="panel-footer">
+        <p id="status-msg"></p>
+        <p id="last-updated"></p>
+        <p class="source-credit">Data: <em>NASA JPL Horizons System</em></p>
+      </footer>
+    </aside>
+  </div>
+</body>
+</html>

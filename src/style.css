@@ -1,0 +1,184 @@
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Root ──────────────────────────────────────────────────────────────────── */
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000008;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #d0dff5;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+#app {
+  display: flex;
+  width: 100vw; height: 100vh;
+}
+
+#scene {
+  flex: 1 1 auto;
+  display: block;
+  min-width: 0;
+}
+
+#panel {
+  flex: 0 0 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px;
+  background: rgba(4, 8, 24, 0.96);
+  border-left: 1px solid #0f1e38;
+  overflow-y: auto;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+#panel-header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #88b8ff;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #3a5070;
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+#tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  padding: 7px 10px;
+  background: transparent;
+  border: 1px solid #1c2f4e;
+  border-radius: 5px;
+  color: #6888aa;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  background: rgba(60, 100, 200, 0.15);
+  border-color: #3a5a9a;
+  color: #aac4e8;
+}
+
+.tab.active {
+  background: rgba(44, 100, 220, 0.22);
+  border-color: #44aaff;
+  color: #66ccff;
+}
+
+/* ── Metric cards ──────────────────────────────────────────────────────────── */
+#metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-card {
+  background: rgba(8, 16, 42, 0.9);
+  border: 1px solid #0f1e38;
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.metric-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #3a5a78;
+  margin-bottom: 3px;
+}
+
+.metric-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ddeeff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.metric-unit {
+  display: block;
+  font-size: 11px;
+  color: #3a6080;
+  margin-top: 2px;
+}
+
+/* ── Legend ────────────────────────────────────────────────────────────────── */
+#legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #0f1e38;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #6888aa;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-note {
+  font-size: 10px;
+  color: #2a3a52;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+#panel-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#status-msg {
+  font-size: 12px;
+  color: #4a7090;
+  min-height: 16px;
+}
+
+#last-updated {
+  font-size: 11px;
+  color: #2a3a50;
+}
+
+.source-credit {
+  font-size: 10px;
+  color: #253545;
+  margin-top: 2px;
+}
+
+.source-credit em {
+  font-style: normal;
+  color: #2a5070;
+}
