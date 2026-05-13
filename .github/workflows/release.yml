@@ -22,10 +22,6 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install WiX Toolset 3
-        run: choco install wixtoolset --version 3.14.1 -y --no-progress
-        shell: pwsh
-
       - name: Add WiX to PATH
         run: echo "C:\Program Files (x86)\WiX Toolset v3.14\bin" >> $env:GITHUB_PATH
         shell: pwsh
